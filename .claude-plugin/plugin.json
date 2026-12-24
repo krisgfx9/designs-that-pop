@@ -1,0 +1,10 @@
+{
+  "name": "designs-that-pop",
+  "version": "1.0.0",
+  "description": "Design skills that make apps and websites pop: quiet dashboards, pixel worlds and more.",
+  "author": { "name": "krisgfx9", "url": "https://github.com/krisgfx9" },
+  "homepage": "https://github.com/krisgfx9/designs-that-pop",
+  "repository": "https://github.com/krisgfx9/designs-that-pop",
+  "license": "MIT",
+  "keywords": ["design", "ui", "dashboard", "widgets", "pixel-art"]
+}

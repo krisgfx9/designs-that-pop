@@ -1,0 +1,12 @@
+{
+  "name": "designs-that-pop",
+  "owner": { "name": "krisgfx9" },
+  "metadata": { "description": "Design skills that make apps and websites pop." },
+  "plugins": [
+    {
+      "name": "designs-that-pop",
+      "source": "./",
+      "description": "Design skills that make apps and websites pop: quiet dashboards, pixel worlds and more."
+    }
+  ]
+}

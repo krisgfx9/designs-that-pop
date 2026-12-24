@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiet</title>
+<style>
+:root{--page:#0f0f11;--bar:#18181b;--tile:#27272a;--tile-h:#2f2f34;--card:#1f1f23;--well:#18181b;--fg:#fafafa;--sub:#a1a1aa;--track:#3f3f46;--line:#2e2e33;--btn:#2c2c31;--pri:#fafafa;--pri-fg:#18181b;
+--accent:#fb923c;--info:#38bdf8;--info-f:#38bdf8;--warn:#fbbf24;--warn-f:#fbbf24;--bad:#f87171;--bad-f:#f87171;--good-f:#34d399;
+--e-tile:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.35);--e-card:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.6),0 12px 32px rgba(0,0,0,.5);
+--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme=light]{--page:#e9ebef;--bar:#eceef1;--tile:#fff;--tile-h:#f7f7f9;--card:#fff;--well:#f4f4f5;--fg:#18181b;--sub:#5f5f68;--track:#dcdce2;--line:#e6e6ea;--btn:#ececf0;--pri:#18181b;--pri-fg:#fff;
+--accent:#b4470b;--info:#0272ad;--info-f:#0ea5e9;--warn:#a34a07;--warn-f:#f59e0b;--bad:#cf2222;--bad-f:#ef4444;--good-f:#10b981;
+--e-tile:0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);--e-card:0 0 0 1px rgba(0,0,0,.06),0 2px 4px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.1)}
+*{box-sizing:border-box}
+body{margin:0;padding:48px;background:var(--page);color:var(--fg);font:14px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--info);outline-offset:3px}
+h1{margin:0;font-size:40px;line-height:1.1;letter-spacing:-.02em}
+.intro{margin:8px 0 24px;color:var(--sub);max-width:60ch}
+.strip{display:flex;flex-wrap:wrap;gap:10px;padding:24px;border-radius:20px;background:var(--bar)}
+.tile{height:64px;padding:0 14px;border-radius:16px;background:var(--tile);box-shadow:var(--e-tile);display:flex;align-items:center;gap:12px;text-align:left;transition:transform 150ms var(--ease),background-color 200ms ease-out}
+.tile:hover{background:var(--tile-h);transition-duration:150ms,120ms}
+.tile:active,.btn:active{transform:scale(.97);transition-duration:80ms}
+.v{font-size:22px;font-weight:700;line-height:1}.u{font-size:12px;font-weight:600;color:var(--sub);margin-left:2px}
+.l{display:block;margin-top:5px;font-size:12px;font-weight:600;line-height:1;color:var(--sub)}
+.warn .v{color:var(--warn)}.bad .v{color:var(--bad)}
+.bars{display:flex;align-items:flex-end;gap:2px;height:12px;margin-top:4px}.bars i{width:3px;border-radius:1px;background:var(--track)}.bars i:last-child{background:var(--info-f)}
+.ring circle{fill:none;stroke:var(--track);stroke-width:3.5}.ring .on{stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dasharray 400ms var(--ease)}
+.row{display:flex;flex-wrap:wrap;gap:24px;margin-top:32px;align-items:flex-start}
+.card{width:314px;padding:16px;border-radius:24px;background:var(--card);box-shadow:var(--e-card);display:flex;flex-direction:column;gap:14px}
+.head{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 0;font-size:14px;font-weight:700}.note{font-size:12px;font-weight:400;color:var(--sub)}
+.hero{display:flex;align-items:baseline;gap:4px;padding:0 4px}.hero b{font-size:44px;line-height:1;letter-spacing:-.02em}.hero .u{font-size:16px}.hero .note{margin-left:auto}
+.well{height:88px;border-radius:8px;background:var(--well);padding:10px;display:flex;align-items:flex-end;gap:2px}.well i{flex:1;border-radius:1px;background:var(--track)}.well i:last-child{background:var(--info-f)}
+dl{margin:0;padding:0 4px;font-size:13px}dl div{display:flex;justify-content:space-between;padding:9px 0}dl div+div{border-top:1px solid var(--line)}dt{color:var(--sub)}dd{margin:0;font-weight:600}
+.meter{display:grid;grid-template-columns:56px 1fr 38px;gap:8px;align-items:center;font-size:12px;padding:0 4px}.meter span{color:var(--sub)}.meter b{text-align:right}.meter div{height:6px;border-radius:3px;background:var(--track)}.meter i{display:block;height:6px;border-radius:3px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 4px;font-size:13px;font-weight:600}
+.sw{width:40px;height:22px;border-radius:11px;padding:3px;background:var(--track);transition:background-color 160ms ease-out}.sw i{display:block;width:16px;height:16px;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:transform 180ms var(--ease)}
+.sw[aria-checked=true]{background:var(--good-f)}.sw[aria-checked=true] i{transform:translateX(18px)}
+.btn{height:40px;padding:0 16px;border-radius:10px;background:var(--btn);font-size:13px;font-weight:700;transition:transform 150ms var(--ease)}.pri{background:var(--pri);color:var(--pri-fg)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.tile:active,.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<h1>Quiet instruments</h1>
+<p class="intro">One layout for every tile: a glyph, a value, a small label. Colour appears only when it means something.</p>
+<div class="strip" id="strip"></div>
+<div class="row">
+  <section class="card" aria-label="CPU">
+    <div class="head">CPU<span class="note">16 threads · 4.2 GHz</span></div>
+    <div class="hero"><b>23</b><span class="u">%</span><span class="note">peak 61 % · 1 min</span></div>
+    <div class="well" id="well"></div>
+    <dl><div><dt>Processes</dt><dd>378</dd></div><div><dt>Up time</dt><dd>4 h 56 min</dd></div></dl>
+  </section>
+  <section class="card" aria-label="Quota">
+    <div class="head">Quota<span class="note">read 2 min ago</span></div>
+    <div class="meter"><span>Session</span><div><i style="width:41%;background:var(--info-f)"></i></div><b>41%</b></div>
+    <div class="meter"><span>Week</span><div><i style="width:78%;background:var(--warn-f)"></i></div><b style="color:var(--warn)">78%</b></div>
+    <div class="meter"><span>Month</span><div><i style="width:92%;background:var(--bad-f)"></i></div><b style="color:var(--bad)">92%</b></div>
+    <span class="note" style="padding:0 4px">Month resets in 3 days</span>
+    <div class="set"><span id="n">Tell me at 90 %</span><button class="sw" role="switch" aria-checked="true" aria-labelledby="n"><i></i></button></div>
+    <div style="display:flex;gap:8px;padding:0 4px 4px"><button class="btn pri" id="theme">Switch theme</button><button class="btn">Details</button></div>
+  </section>
+</div>
+<script>
+const C=2*Math.PI*13,ring=(p,c)=>`<svg class="ring" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13"/><circle class="on" cx="17" cy="17" r="13" style="stroke:${c}" stroke-dasharray="${p/100*C} ${C}"/></svg>`;
+const bars=a=>a.map(h=>`<i style="height:${h}px"></i>`).join('');
+// normal below 75, warning from 75, critical from 90
+const state=p=>p>=90?['bad','var(--bad-f)','critical']:p>=75?['warn','var(--warn-f)','high']:['','var(--info-f)','normal'];
+const tile=(name,p,under)=>{const[s,c,w]=state(p);return `<button class="tile ${s}" aria-label="${name}, ${p} percent, ${w}">${ring(p,c)}<span><span class="v">${p}</span><span class="u">%</span>${under}</span></button>`};
+strip.innerHTML=tile('CPU',23,`<span class="bars">${bars([3,5,4,7,6,9,5,4,8,11,7,6,9,12])}</span>`)+tile('GPU',78,'<span class="l">GPU · 64°</span>')+tile('Disk',92,'<span class="l">Disk C</span>');
+well.innerHTML=bars(Array.from({length:40},(_,i)=>Math.round(14+22*Math.abs(Math.sin(i*.55))+14*Math.abs(Math.sin(i*1.7)))));
+document.querySelector('.sw').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true')};
+theme.onclick=()=>{const d=document.documentElement.dataset;d.theme=d.theme==='dark'?'light':'dark'};
+</script>
+</body>
+</html>
